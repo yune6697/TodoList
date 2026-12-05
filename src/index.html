@@ -11,18 +11,67 @@
       <h1 class="header-title">Todo List</h1>
     </header>
     <nav class="nav">
-      <button class="add-project">
-        <img src="icons/plus-solid-full.svg" alt="Add project" />
-        <span>New Project</span>
-      </button>
+      <form action="#" class="add-project-form">
+        <fieldset class="input-fieldset">
+          <label for="add-project-title" class="hidden">Project title</label>
+          <input
+            placeholder="Add Project"
+            id="add-project-title"
+            class="add-project-title"
+            type="text"
+            autocomplete="off"
+            required
+          />
+        </fieldset>
+        <button class="add-project-btn">
+          <img src="icons/plus-solid-full.svg" alt="Add project" />
+          <span>Add</span>
+        </button>
+      </form>
       <ul class="project-list"></ul>
     </nav>
     <main class="main">
-      <h2 class="main-title">My Day</h2>
-      <button class="add-todo">
-        <img src="icons/plus-solid-full-white.svg" alt="Add todo" />
-        <span>New Todo</span>
-      </button>
+      <h2 class="main-title"></h2>
+      <form action="#" class="add-todo-form">
+        <button class="add-todo-btn">
+          <img src="icons/plus-solid-full-white.svg" alt="Add todo" />
+          <span>Add Todo</span>
+        </button>
+        <fieldset class="input-fieldset">
+          <div>
+            <label for="add-todo-title" class="hidden">Todo Title</label>
+            <input
+              type="text"
+              id="add-todo-title"
+              required
+              placeholder="Todo Title"
+              autocomplete="off"
+            />
+          </div>
+          <div>
+            <label for="add-todo-date">Date</label>
+            <input type="date" id="add-todo-date" required />
+          </div>
+          <div>
+            <label for="add-todo-priority">Priority</label>
+            <select name="Priority" id="add-todo-priority" required>
+              <option value="Low">Low</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div>
+            <label for="add-todo-description" class="hidden"
+              >Description(Optional)</label
+            >
+            <input
+              type="text"
+              id="add-todo-description"
+              placeholder="Description (optional)"
+              autocomplete="off"
+            />
+          </div>
+        </fieldset>
+      </form>
       <div class="main-content"></div>
     </main>
   </body>
