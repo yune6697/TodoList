@@ -6,7 +6,19 @@ export const Events = (() => {
     renderApp();
   };
 
+  const toggleMenu = (menu) => {
+    const openedMenus = document.querySelectorAll('.menu');
+    if (!menu.style.display || menu.style.display === 'none') {
+      if (openedMenus)
+        openedMenus.forEach(
+          (openedMenu) => (openedMenu.style.display = 'none'),
+        );
+      menu.style.display = 'block';
+    } else menu.style.display = 'none';
+  };
+
   return {
     renderProject,
+    toggleMenu,
   };
 })();

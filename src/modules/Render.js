@@ -38,6 +38,10 @@ export const Render = (todoList) => {
       const menu = createElement('ul', {
         class: 'project-menu',
       });
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        Events.toggleMenu(menu);
+      });
       const menuIcon = createElement('img', { src: ellipsisIcon });
       const menuEditItem = createElement(
         'ul',
@@ -54,7 +58,7 @@ export const Render = (todoList) => {
         'Delete',
       );
       menu.append(menuEditItem, menuDeleteItem);
-      menuBtn.appendChild(menuIcon, menu);
+      menuBtn.append(menuIcon, menu);
       projectLi.append(projectSpan, menuBtn);
       projectList.appendChild(projectLi);
     });
@@ -92,6 +96,10 @@ export const Render = (todoList) => {
       const menu = createElement('ul', {
         class: 'todo-menu',
       });
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        Events.toggleMenu(menu);
+      });
       const menuIcon = createElement('img', { src: ellipsisIcon });
       const menuEditItem = createElement(
         'ul',
@@ -113,7 +121,7 @@ export const Render = (todoList) => {
         todo.description,
       );
       menu.append(menuEditItem, menuDeleteItem);
-      menuBtn.appendChild(menuIcon, menu);
+      menuBtn.append(menuIcon, menu);
       todoCardTop.append(todoTitle, todoDueDate, todoPriority, menuBtn);
       todoCardLeft.appendChild(todoCheckBtn);
       todoCardRight.append(todoCardTop, todoDescription);
