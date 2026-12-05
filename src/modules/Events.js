@@ -17,8 +17,14 @@ export const Events = (() => {
     } else menu.style.display = 'none';
   };
 
+  const editProject = (titleInput, project, renderProjects) => {
+    project.editProject(titleInput.value);
+    renderProjects();
+  };
+
   return {
     renderProject,
     toggleMenu,
+    editProject,
   };
 })();
