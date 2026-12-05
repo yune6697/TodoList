@@ -7,12 +7,16 @@ export const Events = (() => {
   };
 
   const toggleMenu = (menu) => {
-    const openedMenus = document.querySelectorAll('.menu');
+    const openedMenus = menu.classList.contains('project-menu')
+      ? document.querySelectorAll('.project-menu')
+      : document.querySelectorAll('.todo-menu');
+
     if (!menu.style.display || menu.style.display === 'none') {
-      if (openedMenus)
+      if (openedMenus) {
         openedMenus.forEach(
-          (openedMenu) => (openedMenu.style.display = 'none'),
+          (menuElement) => (menuElement.style.display = 'none'),
         );
+      }
       menu.style.display = 'block';
     } else menu.style.display = 'none';
   };
