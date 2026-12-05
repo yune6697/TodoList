@@ -1,4 +1,5 @@
 import { createElement } from './createElement.js';
+import { Events } from './Events.js';
 import calenderIcon from '../icons/calendar-days-solid-full.svg';
 import ellipsisIcon from '../icons/ellipsis-solid-full.svg';
 
@@ -13,6 +14,9 @@ export const Render = (todoList) => {
       const projectLi = createElement('li', {
         class: 'project-item',
       });
+      projectLi.addEventListener('click', () =>
+        Events.renderProject(todoList, project, renderApp),
+      );
       if (project === currentProject)
         projectLi.classList.add('current-project');
       const projectSpan = createElement(
