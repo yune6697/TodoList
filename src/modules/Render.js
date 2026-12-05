@@ -58,5 +58,67 @@ export const Render = (todoList) => {
     });
   };
 
-  return { renderProjects };
+  const renderTodos = () => {
+    const currentProject = todoList.getCurrentProject();
+    const mainContent = document.querySelector('.main-content');
+    mainContent.textContent = '';
+    const todos = currentProject.getTodos();
+    todos.forEach((todo) => {
+      const todoCard = createElement('div', { class: 'todo-card' });
+      const todoCardLeft = createElement('div', { class: 'todo-card-left' });
+      const todoCheckBtn = createElement('button', { class: 'todo-check-btn' });
+      const todoCardRight = createElement('div', { class: 'todo-card-right' });
+      const todoCardTop = createElement('div', { class: 'todo-card-top' });
+      const todoTitle = createElement(
+        'span',
+        { class: 'todo-title' },
+        todo.title,
+      );
+      const todoDueDate = createElement(
+        'span',
+        { class: 'todo-due-date' },
+        `Due Date ${todo.dueDate}`,
+      );
+      const todoPriority = createElement(
+        'span',
+        { class: 'todo-title' },
+        `Priority ${todo.priority}`,
+      );
+      const menuBtn = createElement('button', {
+        class: 'menu-btn',
+      });
+      const menu = createElement('ul', {
+        class: 'todo-menu',
+      });
+      const menuIcon = createElement('img', { src: ellipsisIcon });
+      const menuEditItem = createElement(
+        'ul',
+        {
+          class: 'todo-menu-item',
+        },
+        'Edit',
+      );
+      const menuDeleteItem = createElement(
+        'ul',
+        {
+          class: 'todo-menu-item',
+        },
+        'Delete',
+      );
+      const todoDescription = createElement(
+        'span',
+        { class: 'todo-description' },
+        todo.description,
+      );
+      menu.append(menuEditItem, menuDeleteItem);
+      menuBtn.appendChild(menuIcon, menu);
+      todoCardTop.append(todoTitle, todoDueDate, todoPriority, menuBtn);
+      todoCardLeft.appendChild(todoCheckBtn);
+      todoCardRight.append(todoCardTop, todoDescription);
+      todoCard.append(todoCardLeft, todoCardRight);
+      mainContent.appendChild(todoCard);
+    });
+  };
+
+  return { renderProjects, renderTodos };
 };
