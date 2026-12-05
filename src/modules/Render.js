@@ -1,5 +1,6 @@
 import { createElement } from './createElement.js';
 import { Events } from './Events.js';
+import { RenderForm } from './RenderForm.js';
 import calenderIcon from '../icons/calendar-days-solid-full.svg';
 import ellipsisIcon from '../icons/ellipsis-solid-full.svg';
 
@@ -14,9 +15,9 @@ export const Render = (todoList) => {
       const projectLi = createElement('li', {
         class: 'project-item',
       });
-      projectLi.addEventListener('click', () =>
-        Events.renderProject(todoList, project, renderApp),
-      );
+      const projectLiEvent = () =>
+        Events.renderProject(todoList, project, renderApp);
+      projectLi.addEventListener('click', projectLiEvent);
       if (project === currentProject)
         projectLi.classList.add('current-project');
       const projectSpan = createElement(
@@ -49,6 +50,14 @@ export const Render = (todoList) => {
           class: 'project-menu-item',
         },
         'Edit',
+      );
+      menuEditItem.addEventListener('click', () =>
+        RenderForm.editProjectForm(
+          project,
+          projectLi,
+          projectLiEvent,
+          renderProjects,
+        ),
       );
       const menuDeleteItem = createElement(
         'ul',
@@ -87,7 +96,7 @@ export const Render = (todoList) => {
       );
       const todoPriority = createElement(
         'span',
-        { class: 'todo-title' },
+        { class: 'todo-priority' },
         `Priority ${todo.priority}`,
       );
       const menuBtn = createElement('button', {
