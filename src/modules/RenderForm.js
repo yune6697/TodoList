@@ -26,9 +26,10 @@ export const RenderForm = (() => {
       { class: 'form-edit-btn' },
       'Edit',
     );
-    editProjectBtn.addEventListener('click', () =>
-      Events.editProject(titleInput, project, renderProjects),
-    );
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      Events.editProject(titleInput, project, renderProjects);
+    });
     inputFieldset.append(titleLabel, titleInput);
     form.append(inputFieldset, editProjectBtn);
     projectLi.appendChild(form);
