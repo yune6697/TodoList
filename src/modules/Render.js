@@ -6,8 +6,6 @@ export const Render = (todoList) => {
   const projects = todoList.getProjects();
 
   const renderProjects = () => {
-    console.log(projects);
-
     const projectList = document.querySelector('.project-list');
     const currentProject = todoList.getCurrentProject();
     projectList.textContent = '';
@@ -120,5 +118,10 @@ export const Render = (todoList) => {
     });
   };
 
-  return { renderProjects, renderTodos };
+  const renderApp = () => {
+    renderProjects();
+    renderTodos();
+  };
+
+  return { renderProjects, renderTodos, renderApp };
 };
