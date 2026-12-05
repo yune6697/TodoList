@@ -32,7 +32,7 @@ export const Events = (() => {
     addProjectForm.addEventListener('submit', (e) => {
       e.preventDefault();
       todoList.addProject(new Project(projectInput.value));
-      projectInput.value = '';
+      addProjectForm.reset();
       render.renderProjects();
     });
   };
