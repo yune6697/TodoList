@@ -26,9 +26,43 @@ export const Events = (() => {
     renderProjects();
   };
 
+  const addProject = (todoList, Project, render) => {
+    const addProjectForm = document.querySelector('.add-project-form');
+    const projectInput = document.querySelector('.add-project-title');
+    addProjectForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      todoList.addProject(new Project(projectInput.value));
+      projectInput.value = '';
+      render.renderProjects();
+    });
+  };
+
+  const addTodo = (todoList, Todo, render) => {
+    const addTodoForm = document.querySelector('.add-todo-form');
+    const todoTitle = document.getElementById('add-todo-title');
+    const todoDueDate = document.getElementById('add-todo-date');
+    const todoPriority = document.getElementById('add-todo-priority');
+    const todoDescription = document.getElementById('add-todo-description');
+    addTodoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const currentProject = todoList.getCurrentProject();
+      const todo = new Todo(
+        todoTitle.value,
+        todoDescription.value,
+        todoDueDate.value,
+        todoPriority.value,
+      );
+      currentProject.addTodo(todo);
+      addTodoForm.reset();
+      render.renderTodos();
+    });
+  };
+
   return {
     renderProject,
     toggleMenu,
     editProject,
+    addProject,
+    addTodo,
   };
 })();
