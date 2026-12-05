@@ -4,6 +4,7 @@ export class Project {
     this.id = id ? id : crypto.randomUUID();
     this.todos = [];
   }
+  editProject = (title) => (this.title = title);
 
   getTodos = () => this.todos;
 
