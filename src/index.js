@@ -15,3 +15,4 @@ render.renderProjects();
 render.renderTodos();
 Events.addProject(todoList, Project, render);
 Events.addTodo(todoList, Todo, render);
+Events.toggleNav();

@@ -1,6 +1,7 @@
 import { Storage } from './Storage.js';
 
 export const Events = (() => {
+  let navOpen = false;
   const renderProject = (todoList, project, renderApp) => {
     const currentProject = todoList.getCurrentProject();
     if (project === currentProject) return;
@@ -21,6 +22,22 @@ export const Events = (() => {
       }
       menu.style.display = 'block';
     } else menu.style.display = 'none';
+  };
+
+  const toggleNav = () => {
+    const nav = document.querySelector('.nav');
+    const navUiBtn = document.querySelector('.nav-ui-btn');
+    navUiBtn.addEventListener('click', () => {
+      if (navOpen) {
+        nav.classList.remove('--closed');
+        navUiBtn.classList.remove('--closed');
+        navOpen = false;
+      } else {
+        nav.classList.add('--closed');
+        navUiBtn.classList.add('--closed');
+        navOpen = true;
+      }
+    });
   };
 
   const editProject = (todoList, titleInput, project, renderProjects) => {
@@ -101,6 +118,7 @@ export const Events = (() => {
   return {
     renderProject,
     toggleMenu,
+    toggleNav,
     editProject,
     addProject,
     deleteProject,
