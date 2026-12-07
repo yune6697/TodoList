@@ -68,6 +68,9 @@ export const Render = (todoList) => {
         },
         'Delete',
       );
+      menuDeleteItem.addEventListener('click', () =>
+        Events.deleteProject(todoList, project, renderProjects),
+      );
       menu.append(menuEditItem, menuDeleteItem);
       menuBtn.append(menuIcon, menu);
       projectLi.append(projectSpan, menuBtn);

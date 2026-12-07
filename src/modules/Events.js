@@ -37,6 +37,14 @@ export const Events = (() => {
     });
   };
 
+  const deleteProject = (todoList, project, renderProjects) => {
+    const currentProject = todoList.getCurrentProject();
+    const projects = todoList.getProjects();
+    if (currentProject === project) todoList.setCurrentProject(projects[0]);
+    todoList.deleteProject(project.id);
+    renderProjects();
+  };
+
   const addTodo = (todoList, Todo, render) => {
     const addTodoForm = document.querySelector('.add-todo-form');
     const todoTitle = document.getElementById('add-todo-title');
@@ -85,6 +93,7 @@ export const Events = (() => {
     toggleMenu,
     editProject,
     addProject,
+    deleteProject,
     addTodo,
     editTodo,
     deleteTodo,
