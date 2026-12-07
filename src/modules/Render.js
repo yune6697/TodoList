@@ -10,6 +10,8 @@ export const Render = (todoList) => {
   const renderProjects = () => {
     const projectList = document.querySelector('.project-list');
     const currentProject = todoList.getCurrentProject();
+    const projectTitle = document.querySelector('.main-title');
+    projectTitle.textContent = currentProject.title;
     projectList.textContent = '';
     projects.forEach((project) => {
       const projectLi = createElement('li', {
@@ -122,7 +124,9 @@ export const Render = (todoList) => {
         },
         'Edit',
       );
-      menuEditItem.addEventListener('click', () => RenderForm.editTodoForm(todo, todoCardRight, renderTodos))
+      menuEditItem.addEventListener('click', () =>
+        RenderForm.editTodoForm(todo, todoCardRight, renderTodos),
+      );
       const menuDeleteItem = createElement(
         'ul',
         {
