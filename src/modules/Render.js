@@ -83,7 +83,12 @@ export const Render = (todoList) => {
       const todoCardLeft = createElement('div', { class: 'todo-card-left' });
       const todoCheckBtn = createElement('button', { class: 'todo-check-btn' });
       const todoCardRight = createElement('div', { class: 'todo-card-right' });
-      const todoCardTop = createElement('div', { class: 'todo-card-top' });
+      const todoContentTop = createElement('div', {
+        class: 'todo-content-top',
+      });
+      const todoContentBottom = createElement('div', {
+        class: 'todo-content-bottom',
+      });
       const todoTitle = createElement(
         'span',
         { class: 'todo-title' },
@@ -117,6 +122,7 @@ export const Render = (todoList) => {
         },
         'Edit',
       );
+      menuEditItem.addEventListener('click', () => RenderForm.editTodoForm(todo, todoCardRight, renderTodos))
       const menuDeleteItem = createElement(
         'ul',
         {
@@ -131,9 +137,10 @@ export const Render = (todoList) => {
       );
       menu.append(menuEditItem, menuDeleteItem);
       menuBtn.append(menuIcon, menu);
-      todoCardTop.append(todoTitle, todoDueDate, todoPriority, menuBtn);
+      todoContentTop.append(todoTitle, todoDueDate, todoPriority, menuBtn);
+      todoContentBottom.appendChild(todoDescription);
       todoCardLeft.appendChild(todoCheckBtn);
-      todoCardRight.append(todoCardTop, todoDescription);
+      todoCardRight.append(todoContentTop, todoContentBottom);
       todoCard.append(todoCardLeft, todoCardRight);
       mainContent.appendChild(todoCard);
     });
