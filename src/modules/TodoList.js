@@ -1,7 +1,7 @@
 export class TodoList {
-  constructor() {
-    this.projects = [];
-    this.currentProject = null;
+  constructor(projects, currentProject) {
+    this.projects = projects;
+    this.currentProject = currentProject;
   }
 
   getProjects = () => this.projects;
