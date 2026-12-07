@@ -2,7 +2,7 @@ import { createElement } from './createElement.js';
 import { Events } from './Events.js';
 
 export const RenderForm = (() => {
-  const editProjectForm = (project, projectLi, event, renderProjects) => {
+  const editProjectForm = (todoList, project, projectLi, event, renderProjects) => {
     projectLi.textContent = '';
     projectLi.removeEventListener('click', event);
     const form = createElement('form', { class: 'edit-project-form' });
@@ -28,14 +28,14 @@ export const RenderForm = (() => {
     );
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      Events.editProject(titleInput, project, renderProjects);
+      Events.editProject(todoList, titleInput, project, renderProjects);
     });
     inputFieldset.append(titleLabel, titleInput);
     form.append(inputFieldset, editProjectBtn);
     projectLi.appendChild(form);
   };
 
-  const editTodoForm = (todo, todoCardRight, renderTodos) => {
+  const editTodoForm = (todoList, todo, todoCardRight, renderTodos) => {
     todoCardRight.textContent = '';
     const form = createElement('form', { class: 'edit-todo-form' });
     const editFormTop = createElement('fieldset', {
@@ -114,6 +114,7 @@ export const RenderForm = (() => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       Events.editTodo(
+        todoList,
         todo,
         titleInput,
         dueDateInput,

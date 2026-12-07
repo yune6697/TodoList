@@ -55,6 +55,7 @@ export const Render = (todoList) => {
       );
       menuEditItem.addEventListener('click', () =>
         RenderForm.editProjectForm(
+          todoList,
           project,
           projectLi,
           projectLiEvent,
@@ -128,7 +129,7 @@ export const Render = (todoList) => {
         'Edit',
       );
       menuEditItem.addEventListener('click', () =>
-        RenderForm.editTodoForm(todo, todoCardRight, renderTodos),
+        RenderForm.editTodoForm(todoList, todo, todoCardRight, renderTodos),
       );
       const menuDeleteItem = createElement(
         'ul',
@@ -138,7 +139,7 @@ export const Render = (todoList) => {
         'Delete',
       );
       menuDeleteItem.addEventListener('click', () =>
-        Events.deleteTodo(currentProject, todo, renderTodos),
+        Events.deleteTodo(todoList, currentProject, todo, renderTodos),
       );
       const todoDescription = createElement(
         'span',
