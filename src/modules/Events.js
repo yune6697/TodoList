@@ -58,11 +58,29 @@ export const Events = (() => {
     });
   };
 
+  const editTodo = (
+    todo,
+    titleInput,
+    dueDateInput,
+    prioritySelect,
+    descriptionInput,
+    renderTodos,
+  ) => {
+    todo.editTodo(
+      titleInput.value,
+      descriptionInput.value,
+      dueDateInput.value,
+      prioritySelect.value,
+    );
+    renderTodos();
+  };
+
   return {
     renderProject,
     toggleMenu,
     editProject,
     addProject,
     addTodo,
+    editTodo
   };
 })();
