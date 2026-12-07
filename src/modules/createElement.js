@@ -1,3 +1,5 @@
+import { UiEvents } from "./UiEvents.js";
+
 export const createElement = (type, attributes, textContent) => {
   const element = document.createElement(type);
   if (attributes)
@@ -7,6 +9,42 @@ export const createElement = (type, attributes, textContent) => {
   if (textContent) element.textContent = textContent;
   return element;
 };
+
+export function createMenuElement(ellipsisIcon ,menuEditEvent, menuDeleteEvent) {
+  const menuBtn = createElement('button', {
+    class: 'menu-btn',
+  });
+  const menu = createElement('ul', {
+    class: 'project-menu',
+  });
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    UiEvents.toggleMenu(menu);
+  });
+  const menuIcon = createElement('img', { src: ellipsisIcon });
+  const menuEditItem = createElement(
+    'ul',
+    {
+      class: 'project-menu-item',
+    },
+    'Edit',
+  );
+  menuEditItem.addEventListener('click', () => menuEditEvent()
+    
+  );
+  const menuDeleteItem = createElement(
+    'ul',
+    {
+      class: 'project-menu-item',
+    },
+    'Delete',
+  );
+  menuDeleteItem.addEventListener('click', () => menuDeleteEvent()
+  );
+  menu.append(menuEditItem, menuDeleteItem);
+  menuBtn.append(menuIcon, menu);
+  return menuBtn;
+}
 
 export const createFormElements = (() => {
   const createFormLabel = (HTMLFor, labelText) => {
@@ -40,7 +78,14 @@ export const createFormElements = (() => {
     return input;
   };
 
-  const createFormSelect = (parent, id, labelText, className, value, options) => {
+  const createFormSelect = (
+    parent,
+    id,
+    labelText,
+    className,
+    value,
+    options,
+  ) => {
     const label = createFormLabel(id, labelText);
     const select = createElement('select', {
       id: 'edit-todo-priority',
