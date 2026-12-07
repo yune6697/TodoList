@@ -1,3 +1,5 @@
+import { Storage } from './Storage.js';
+
 export const Events = (() => {
   const renderProject = (todoList, project, renderApp) => {
     const currentProject = todoList.getCurrentProject();
@@ -21,8 +23,9 @@ export const Events = (() => {
     } else menu.style.display = 'none';
   };
 
-  const editProject = (titleInput, project, renderProjects) => {
+  const editProject = (todoList, titleInput, project, renderProjects) => {
     project.editProject(titleInput.value);
+    Storage.saveProjects(todoList);
     renderProjects();
   };
 
@@ -32,6 +35,7 @@ export const Events = (() => {
     addProjectForm.addEventListener('submit', (e) => {
       e.preventDefault();
       todoList.addProject(new Project(projectInput.value));
+      Storage.saveProjects(todoList);
       addProjectForm.reset();
       render.renderProjects();
     });
@@ -42,6 +46,7 @@ export const Events = (() => {
     const projects = todoList.getProjects();
     if (currentProject === project) todoList.setCurrentProject(projects[0]);
     todoList.deleteProject(project.id);
+    Storage.saveProjects(todoList);
     renderProjects();
   };
 
@@ -61,12 +66,14 @@ export const Events = (() => {
         todoPriority.value,
       );
       currentProject.addTodo(todo);
+      Storage.saveProjects(todoList);
       addTodoForm.reset();
       render.renderTodos();
     });
   };
 
   const editTodo = (
+    todoList,
     todo,
     titleInput,
     dueDateInput,
@@ -80,11 +87,14 @@ export const Events = (() => {
       dueDateInput.value,
       prioritySelect.value,
     );
+    Storage.saveProjects(todoList);
+
     renderTodos();
   };
 
-  const deleteTodo = (currentProject, todo, renderTodos) => {
+  const deleteTodo = (todoList, currentProject, todo, renderTodos) => {
     currentProject.deleteTodo(todo.id);
+    Storage.saveProjects(todoList);
     renderTodos();
   };
 
