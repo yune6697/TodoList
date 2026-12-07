@@ -1,3 +1,4 @@
+import { format } from 'date-fns';
 import { Storage } from './Storage.js';
 
 export const Events = (() => {
@@ -101,7 +102,7 @@ export const Events = (() => {
     todo.editTodo(
       titleInput.value,
       descriptionInput.value,
-      dueDateInput.value,
+      format(dueDateInput.value, 'dd MMMM yyyy'),
       prioritySelect.value,
     );
     Storage.saveProjects(todoList);
