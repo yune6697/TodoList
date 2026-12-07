@@ -88,6 +88,9 @@ export const Render = (todoList) => {
       const todoCard = createElement('div', { class: 'todo-card' });
       const todoCardLeft = createElement('div', { class: 'todo-card-left' });
       const todoCheckBtn = createElement('button', { class: 'todo-check-btn' });
+      todoCheckBtn.addEventListener('click', () =>
+        Events.deleteTodo(todoList, currentProject, todo, renderTodos),
+      );
       const todoCardRight = createElement('div', { class: 'todo-card-right' });
       const todoContentTop = createElement('div', {
         class: 'todo-content-top',
