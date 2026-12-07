@@ -1,26 +1,29 @@
-import { createElement } from './createElement.js';
-import { Events } from './Events.js';
+import { createElement, createFormElements } from './createElement.js';
+import { AppEvents } from './AppEvents.js';
 
 export const RenderForm = (() => {
-  const editProjectForm = (todoList, project, projectLi, event, renderProjects) => {
+  const editProjectForm = (
+    todoList,
+    project,
+    projectLi,
+    event,
+    renderProjects,
+  ) => {
     projectLi.textContent = '';
     projectLi.removeEventListener('click', event);
     const form = createElement('form', { class: 'edit-project-form' });
     const inputFieldset = createElement('fieldset', {
       class: 'input-fieldset',
     });
-    const titleLabel = createElement(
-      'label',
-      { for: 'edit-project-title', class: 'hidden' },
+    const titleInput = createFormElements.createFormInput(
+      inputFieldset,
+      'edit-project-title',
       'Name: ',
+      'edit-project-title',
+      'text',
+      'required',
+      project.title,
     );
-    const titleInput = createElement('input', {
-      id: 'edit-project-title',
-      class: 'edit-project-title',
-      required: 'required',
-      autocomplete: 'off',
-      value: project.title,
-    });
     const editProjectBtn = createElement(
       'button',
       { class: 'form-edit-btn' },
@@ -28,9 +31,13 @@ export const RenderForm = (() => {
     );
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      Events.editProject(todoList, titleInput, project, renderProjects);
+      AppEvents.editProjectEvent(
+        todoList,
+        titleInput.value,
+        project,
+        renderProjects,
+      );
     });
-    inputFieldset.append(titleLabel, titleInput);
     form.append(inputFieldset, editProjectBtn);
     projectLi.appendChild(form);
   };
@@ -41,71 +48,44 @@ export const RenderForm = (() => {
     const editFormTop = createElement('fieldset', {
       class: 'edit-form-top',
     });
-    const titleLabel = createElement(
-      'label',
-      { for: 'edit-todo-title', class: 'hidden' },
+    const titleInput = createFormElements.createFormInput(
+      editFormTop,
+      'edit-todo-title',
       'Name: ',
+      'edit-todo-input',
+      'text',
+      'required',
+      todo.title,
     );
-    const titleInput = createElement('input', {
-      id: 'edit-todo-title',
-      class: 'edit-todo-input',
-      required: 'required',
-      autocomplete: 'off',
-      value: todo.title,
-    });
-    const dueDateLabel = createElement(
-      'label',
-      { for: 'edit-todo-title', class: 'hidden' },
-      'Name: ',
+    const dueDateInput = createFormElements.createFormInput(
+      editFormTop,
+      'edit-todo-date',
+      'Due Date: ',
+      'edit-todo-input',
+      'date',
+      'required',
+      todo.dueDate,
     );
-    const dueDateInput = createElement('input', {
-      type: 'date',
-      id: 'edit-todo-date',
-      class: 'edit-todo-input',
-      required: 'required',
-      autocomplete: 'off',
-      value: todo.dueDate,
-    });
-    const priorityLabel = createElement(
-      'label',
-      { for: 'edit-todo-priority', class: 'hidden' },
-      'Name: ',
-    );
-    const prioritySelect = createElement('select', {
-      id: 'edit-todo-priority',
-      class: 'edit-todo-input',
-      required: 'required',
-      autocomplete: 'off',
-      value: todo.priority,
-    });
-    const priorityOptionLow = createElement(
-      'option',
-      {
-        value: 'Low',
-      },
-      'Low',
-    );
-    const priorityOptionHigh = createElement(
-      'option',
-      {
-        value: 'High',
-      },
-      'High',
+    const prioritySelect = createFormElements.createFormSelect(
+      editFormTop,
+      'edit-todo-priority',
+      'Priority: ',
+      'edit-todo-input',
+      todo.priority,
+      ['Low', 'High'],
     );
     const editFormBottom = createElement('fieldset', {
       class: 'edit-form-bottom',
     });
-    const descriptionLabel = createElement(
-      'label',
-      { for: 'edit-todo-description', class: 'hidden' },
-      'Name: ',
+    const descriptionInput = createFormElements.createFormInput(
+      editFormBottom,
+      'edit-todo-description',
+      'Description(Optional): ',
+      'edit-todo-input',
+      'text',
+      'false',
+      todo.description,
     );
-    const descriptionInput = createElement('input', {
-      id: 'edit-todo-description',
-      class: 'edit-todo-input',
-      autocomplete: 'off',
-      value: todo.description,
-    });
     const editTodoBtn = createElement(
       'button',
       { class: 'form-edit-btn' },
@@ -113,30 +93,21 @@ export const RenderForm = (() => {
     );
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      Events.editTodo(
+      AppEvents.editTodoEvent(
         todoList,
         todo,
-        titleInput,
-        dueDateInput,
-        prioritySelect,
-        descriptionInput,
-        renderTodos
+        titleInput.value,
+        dueDateInput.value,
+        prioritySelect.value,
+        descriptionInput.value,
+        renderTodos,
       );
     });
-    prioritySelect.append(priorityOptionLow, priorityOptionHigh);
-    editFormTop.append(
-      titleLabel,
-      titleInput,
-      dueDateLabel,
-      dueDateInput,
-      priorityLabel,
-      prioritySelect,
-      editTodoBtn,
-    );
-    editFormBottom.append(descriptionLabel, descriptionInput);
+    editFormTop.append(editTodoBtn);
     form.append(editFormTop, editFormBottom);
     todoCardRight.appendChild(form);
   };
+
   return {
     editProjectForm,
     editTodoForm,
