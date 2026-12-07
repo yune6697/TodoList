@@ -134,6 +134,9 @@ export const Render = (todoList) => {
         },
         'Delete',
       );
+      menuDeleteItem.addEventListener('click', () =>
+        Events.deleteTodo(currentProject, todo, renderTodos),
+      );
       const todoDescription = createElement(
         'span',
         { class: 'todo-description' },

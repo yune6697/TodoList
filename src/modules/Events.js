@@ -75,12 +75,18 @@ export const Events = (() => {
     renderTodos();
   };
 
+  const deleteTodo = (currentProject, todo, renderTodos) => {
+    currentProject.deleteTodo(todo.id);
+    renderTodos();
+  };
+
   return {
     renderProject,
     toggleMenu,
     editProject,
     addProject,
     addTodo,
-    editTodo
+    editTodo,
+    deleteTodo,
   };
 })();
