@@ -4,11 +4,12 @@ import { Project } from './modules/Project.js';
 import { Todo } from './modules/Todo.js';
 import { Render } from './modules/Render.js';
 import { Events } from './modules/Events.js';
+import { Storage } from './modules/Storage.js';
 
-const todoList = new TodoList();
+const projectsArray = Storage.getProjects(Project, Todo);
 const defaultProject = new Project('My Day', 'default');
-todoList.addProject(defaultProject);
-todoList.setCurrentProject(defaultProject);
+if (!projectsArray.length) projectsArray.push(defaultProject);
+const todoList = new TodoList(projectsArray, projectsArray[0]);
 const render = Render(todoList);
 render.renderProjects();
 render.renderTodos();
